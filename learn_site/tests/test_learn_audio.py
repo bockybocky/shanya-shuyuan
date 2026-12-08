@@ -527,6 +527,25 @@ def test_kelly33_extract_keeps_bold_inline_and_drops_title(lesson_tree):
     assert "書把流程分成五層：需求、規格。之後再談整合的細節。" in t
 
 
+def test_kelly33_extract_skips_table_header_and_pauses_after_headings(lesson_tree):
+    # 12-08 第 1 堂驗收：表頭被念成「題，你答，書怎麼說，判」，標題接小標念成「薄帶書上說」
+    _, _, d = lesson_tree
+    (d / "0010-table.html").write_text(
+        "<html><body><h2>開場：你答了什麼 vs 書怎麼說</h2><table>"
+        "<tr><th>題</th><th>你答</th><th>書怎麼說</th><th>判</th></tr>"
+        "<tr><td>1 防鎖死煞車</td><td>乙</td><td>核心是時限</td><td>對</td></tr></table>"
+        "<h2>五、時限（你答對的那題，薄帶）</h2><h3>書上說</h3>"
+        "<p>嵌入式系統的程序必須滿足時限需求。</p></body></html>",
+        encoding="utf-8",
+    )
+    t = learn_audio._extract_kelly_text("demo", "0010-table.html")
+    assert "題，你答" not in t
+    assert "1 防鎖死煞車，乙，核心是時限，對。" in t
+    assert "開場：你答了什麼 vs 書怎麼說。" in t
+    assert "五、時限（你答對的那題，薄帶）。\n書上說。\n" in t
+    assert "需求。。" not in t
+
+
 def test_local_uses_edge_voice_first(lesson_tree, monkeypatch):
     topic, lesson, lessons = lesson_tree
     seen = {}

@@ -443,6 +443,10 @@ def _extract_kelly_text(topic: str, lesson: str) -> str:
     for sel in soup.select(".qid, #pqa-bar, .mut"):
         sel.decompose()
     for tr in soup.find_all("tr"):
+        # 整列都是欄位名稱＝表頭，念出來只會變成「題，你答，書怎麼說，判」
+        if not tr.find("td"):
+            tr.decompose()
+            continue
         cells = [
             " ".join(cell.get_text(" ", strip=True).split())
             for cell in tr.find_all(["th", "td"])
@@ -457,6 +461,9 @@ def _extract_kelly_text(topic: str, lesson: str) -> str:
     lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
     out: list[str] = []
     for ln in lines:
+        # 標題、小標沒有句尾標點，語音主機會跟下一行連著念（「薄帶書上說」），補句號讓它停
+        if not re.search(r"[。！？；：…!?;:.][」』）)]*$", ln):
+            ln += "。"
         if not out or out[-1] != ln:
             out.append(ln)
     result = _normalize_kelly_speech("\n".join(out))
