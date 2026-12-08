@@ -82,6 +82,10 @@ git clone https://github.com/bockybocky/shanya-shuyuan.git ~/.claude/skills/shan
 | [@bockybocky](https://github.com/bockybocky) | 設計與初版實作 |
 | [@fredchu](https://github.com/fredchu) | 共同開發 |
 
+## 更新紀錄（2026-12）
+
+課文左欄補上材料對帳：寫完必跑 `scripts/lesson_source_audit.py`，沒有來源標記算無法判定，不算通過。朗讀改成課文頁上的按鈕才產生，用自訓的本地朗讀聲音（範例：kelly3.3）在家裡的語音主機念，文字不出家門，課末不再自動產音檔。音訊列只佔一列。學習站與朗讀驅動的程式在 `learn_site/`、`tts_driver/`，路徑與位址都改成環境變數，方便在你自己的電腦跑。
+
 ## 授權
 
 [MIT](LICENSE)

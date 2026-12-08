@@ -49,6 +49,10 @@ Requires Claude Code (or a compatible agent runtime) and Python 3.10+ (stdlib-on
 
 [@bockybocky](https://github.com/bockybocky) — design & initial implementation ・ [@fredchu](https://github.com/fredchu) — co-developer
 
+## Update log (2026-12)
+
+Lesson text now has a source audit: after writing a lesson, run `scripts/lesson_source_audit.py`. A lesson with no source marks is unverifiable, not a pass. Narration is button-triggered on the lesson page. A local voice you trained (example: kelly3.3) reads it on a machine at home, the lesson text stays on your network, and finishing a lesson no longer creates audio by itself. The audio bar is a single row. The site and the narration driver live in `learn_site/` and `tts_driver/`. Paths and addresses are environment variables so you can run them on your own computer.
+
 ## License
 
 [MIT](LICENSE)
